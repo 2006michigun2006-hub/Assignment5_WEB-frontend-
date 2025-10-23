@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>
+            Part 3 – Registration Form
+        </title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    </head>
+    <body class="bg-light">
+        <div class="container mt-5">
+            <h2 class="text-center mb-4">
+                Final-version of formak registration form!!!
+            </h2>
+            <form class="needs-validation" novalidate>
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <div class="mb-3">
+                            <label for="firstName" class="form-label">
+                                First Name
+                            </label>
+                            <input type="text" class="form-control" id="firstName" name="firstName" placeholder="Sanzhar" required maxlength="50">
+                            <div class="valid-feedback">
+                                Your name is written correctly
+                            </div>
+                            <div class="invalid-feedback">
+                                Your name is written INcorrectly.
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="lastName" class="form-label">
+                                Last Name
+                            </label>
+                            <input type="text" class="form-control" id="lastName" name="lastName" placeholder="Baiserikov" required maxlength="50">
+                            <div class="valid-feedback">
+                                Your second name is written correctly
+                            </div>
+                            <div class="invalid-feedback">
+                                Your second name is written INcorrectly
+                            </div>
+                        </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="se2420@outlook.com" required maxlength="100">
+                        <div class="valid-feedback">Your email is written correctly</div>
+                        <div class="invalid-feedback">Your email is written INcorrectly</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" placeholder="voenkomat1234" required minlength="6">
+                        <div class="form-text">Password must be at least 6 characters.</div>
+                        <div class="valid-feedback">Your password is written correctly</div>
+                        <div class="invalid-feedback">Your pass is written INcorrectly.(your password has to have 6 letters or digits minimum!)</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="confirmPassword" class="form-label">Confirm Password</label>
+                        <input type="password" class="form-control" id="confirmPassword"
+                               placeholder="Write the same password from above" required minlength="6">
+                        <div class="valid-feedback">Passwords are the same!</div>
+                        <div class="invalid-feedback">Passwords are different. Repeat!</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label d-block">Gender</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="gender" id="male" value="Male" required>
+                            <label class="form-check-label" for="male">Male</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="gender" id="female" value="Female" required>
+                            <label class="form-check-label" for="female">Female</label>
+                        </div>
+                        <div class="invalid-feedback d-block">
+                            Please select your gender.
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label d-block">Hobbies</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="hobby1" value="Reading">
+                            <label class="form-check-label" for="hobby1">Reading</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="hobby2" value="Sports">
+                            <label class="form-check-label" for="hobby2">Sports</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="hobby3" value="Travel">
+                            <label class="form-check-label" for="hobby3">Travel</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="hobby4" value="Meetings with friends">
+                            <label class="form-check-label" for="hobby4">Meetings with friends</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="hobby5" value="Mobile games">
+                            <label class="form-check-label" for="hobby5">Mobile games</label>
+                        </div>
+                      <div class="form-text">
+                          This information is needed for better 2-side communication between you and us ❤️️
+                      </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="country" class="form-label">Country</label>
+                        <select class="form-select" id="country" required>
+                            <option value="">Choose...</option>
+                            <option>Kazakhstan</option>
+                            <option>Russia</option>
+                            <option>USA</option>
+                            <option>China</option>
+                            <option>Uzbekistan</option>
+                        </select>
+                        <div class="valid-feedback">Country is selected</div>
+                        <div class="invalid-feedback">Please, select your country</div>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary me-2">Submit</button>
+                        <button type="reset" class="btn btn-secondary">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+        </form>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (() => {
+            'use strict'
+            const forms = document.querySelectorAll('.needs-validation')
+            Array.from(forms).forEach(form => {
+                form.addEventListener('submit', event => {
+                    const password = form.querySelector('#password')
+                    const confirm = form.querySelector('#confirmPassword')
+
+                    // Дополнительная проверка совпадения паролей
+                    if (password.value !== confirm.value) {
+                        confirm.setCustomValidity("Passwords do not match")
+                    } else {
+                        confirm.setCustomValidity("")
+                    }
+
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+        })()
+    </script>
+</body>
+</html>
